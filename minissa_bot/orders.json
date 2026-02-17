@@ -1,0 +1,68 @@
+[
+  {
+    "id": 1769980278171,
+    "user_id": 8496344060,
+    "type": "number",
+    "item_key": "vietnam",
+    "price": 0,
+    "status": "معلق",
+    "otp_code": null,
+    "date": "2026-02-02 00:11:17.842856"
+  },
+  {
+    "id": 1769980790710,
+    "user_id": 8496344060,
+    "type": "number",
+    "item_key": "vietnam",
+    "price": 0,
+    "status": "موافق",
+    "otp_code": "738005",
+    "date": "2026-02-02 00:19:50.632053"
+  },
+  {
+    "id": 1769981212720,
+    "user_id": 8496344060,
+    "type": "number",
+    "item_key": "germany",
+    "price": 0,
+    "status": "موافق",
+    "otp_code": null,
+    "date": "2026-02-02 00:26:52.266494"
+  },
+  {
+    "id": 1769982224760,
+    "user_id": 8496344060,
+    "type": "number",
+    "country": "vietnam",
+    "number": "+84396591210",
+    "status": "معلق",
+    "date": "2026-02-02 00:43:44.234111"
+  },
+  {
+    "id": 1769984446809,
+    "user_id": 8496344060,
+    "type": "number",
+    "country": "vietnam",
+    "number": "+84396591210",
+    "status": "معلق",
+    "date": "2026-02-02 01:20:46.524719"
+  },
+  {
+    "id": 1769985894529,
+    "user_id": 8496344060,
+    "type": "number",
+    "country": "vietnam",
+    "number": "+84396591210",
+    "status": "معلق",
+    "date": "2026-02-02 01:44:53.614234"
+  },
+  {
+    "id": 1769988148191,
+    "user_id": 8496344060,
+    "type": "number",
+    "country": "vietnam",
+    "number": "+84396591210",
+    "status": "معلق",
+    "date": "2026-02-02 02:22:28.191717"
+  }
+]

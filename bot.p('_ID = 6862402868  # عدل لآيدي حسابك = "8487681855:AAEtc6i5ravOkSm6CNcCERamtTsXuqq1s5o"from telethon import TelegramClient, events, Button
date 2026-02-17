@@ -1,0 +1,98 @@
+RIATEL_NUMBER = "0938713182"
+
+client = TelegramClient('bot_session', API_ID, API_HASH).start(bot_token=BOT_TOKEN)
+
+user_state = {}
+user_data = {}
+
+@client.on(events.NewMessage(pattern='/start'))
+async def start(event):
+    await event.respond("✨ أهلاً بك في reeelax bot\nارسل: /charge")
+
+@client.on(events.NewMessage(pattern='/charge'))
+async def charge_start(event):
+    uid = event.sender_id
+    user_state[uid] = "game_id"
+    await event.respond("🎮 أدخل ID اللاعب:")
+
+@client.on(events.NewMessage)
+async def handle_messages(event):
+    uid = event.sender_id
+    text = event.raw_text
+
+    if user_state.get(uid) == "game_id":
+        user_data[uid] = {"game_id": text}
+        user_state[uid] = "amount"
+        await event.respond("💎 أدخل الكمية / السعر:")
+        return
+
+    if user_state.get(uid) == "amount":
+        if not text.isdigit():
+            await event.respond("❌ الرجاء إدخال رقم صالح.")
+            return
+        user_data[uid]["amount"] = int(text)
+        buttons = [
+            [Button.inline("💳 دفع سيرياتيل كاش", b"pay"), Button.inline("❌ إلغاء", b"cancel")]
+        ]
+        await event.respond(
+            f"📋 الطلب:\n🎮 ID: {user_data[uid]['game_id']}\n💰 السعر: {user_data[uid]['amount']}",
+            buttons=buttons
+        )
+        user_state[uid] = "waiting_payment_method"
+        return
+
+@client.on(events.CallbackQuery)
+async def callback_handler(event):
+    uid = event.sender_id
+    data = event.data.decode('utf-8')
+
+    if data == "pay":
+        if user_state.get(uid) in ["amount", "waiting_payment_method"]:
+            user_state[uid] = "waiting_proof"
+            await event.edit(
+                f"💳 الدفع عبر سيرياتيل كاش\n\n"
+                f"📱 الرقم: {SYRIATEL_NUMBER}\n"
+                f"💰 المبلغ: {user_data[uid]['amount']}\n\n"
+                f"📸 أرسل صورة إثبات الدفع"
+            )
+        else:
+            await event.answer("خطأ في الحالة، ابدأ طلب جديد.")
+        return
+
+    if data == "cancel":
+        user_state.pop(uid, None)
+        user_data.pop(uid, None)
+        await event.edit("❌ تم إلغاء العملية")
+        return
+
+    if data.startswith("ok_"):
+        target_uid = int(data.split("_")[1])
+        await client.send_message(target_uid, "✅ تم قبول الدفع وإضافة الرصيد")
+        await event.edit("✅ تم قبول الدفع")
+        return
+
+    if data.startswith("no_"):
+        target_uid = int(data.split("_")[1])
+        await client.send_message(target_uid, "❌ تم رفض إثبات الدفع، تواصل مع الدعم")
+        await event.edit("❌ تم رفض الدفع")
+        return
+
+@client.on(events.NewMessage(pattern=None, func=lambda e: e.photo))
+async def handle_proof(event):
+    uid = event.sender_id
+    if user_state.get(uid) != "waiting_proof":
+        return
+
+    photo = await event.download_media()
+
+    buttons = [
+        [Button.inline("✅ قبول", f"ok_{uid}"), Button.inline("❌ رفض", f"no_{uid}")]
+    ]
+    await client.send_file(ADMIN_ID, photo, caption=f"🧾 إثبات دفع من المستخدم {uid}", buttons=buttons)
+
+    await event.respond("⏳ تم إرسال الإثبات، بانتظار الموافقة")
+    user_state.pop(uid, None)
+    user_data.pop(uid, None)
+
+print("Bot running...")
+client.run_until_disconnected()

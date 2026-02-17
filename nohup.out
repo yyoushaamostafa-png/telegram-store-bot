@@ -1,0 +1,86 @@
+Server closed the connection: [Errno 103] Software caused connection abort
+Server closed the connection: [Errno 103] Software caused connection abort
+Server closed the connection: [Errno 103] Software caused connection abort
+Server closed the connection: [Errno 103] Software caused connection abort
+Server closed the connection: [Errno 103] Software caused connection abort
+Fatal error handling updates (this is a bug in Telethon v1.42.0, please report it)
+Traceback (most recent call last):
+  File "/data/data/com.termux/files/usr/lib/python3.12/site-packages/telethon/client/updates.py", line 467, in _update_loop
+    _preprocess_updates = await self._preprocess_updates(processed, users, chats)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/data/com.termux/files/usr/lib/python3.12/site-packages/telethon/client/updates.py", line 478, in _preprocess_updates
+    await utils.maybe_async(self.session.process_entities(types.contacts.ResolvedPeer(None, users, chats)))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/data/com.termux/files/usr/lib/python3.12/site-packages/telethon/sessions/sqlite.py", line 301, in process_entities
+    c.executemany(
+sqlite3.OperationalError: attempt to write a readonly database
+Task exception was never retrieved
+future: <Task finished name='Task-42' coro=<TelegramBaseClient._disconnect_coro() done, defined at /data/data/com.termux/files/usr/lib/python3.12/site-packages/telethon/client/telegrambaseclient.py:716> exception=OperationalError('attempt to write a readonly database')>
+Traceback (most recent call last):
+  File "/data/data/com.termux/files/usr/lib/python3.12/site-packages/telethon/client/telegrambaseclient.py", line 746, in _disconnect_coro
+    await self._save_states_and_entities()
+  File "/data/data/com.termux/files/usr/lib/python3.12/site-packages/telethon/client/telegrambaseclient.py", line 701, in _save_states_and_entities
+    self.session.process_entities(
+  File "/data/data/com.termux/files/usr/lib/python3.12/site-packages/telethon/sessions/sqlite.py", line 301, in process_entities
+    c.executemany(
+sqlite3.OperationalError: attempt to write a readonly database
+Bot running...
+Traceback (most recent call last):
+  File "/data/data/com.termux/files/usr/lib/python3.12/site-packages/telethon/client/updates.py", line 38, in _run_until_disconnected
+    raise self._updates_error
+  File "/data/data/com.termux/files/usr/lib/python3.12/site-packages/telethon/client/updates.py", line 467, in _update_loop
+    _preprocess_updates = await self._preprocess_updates(processed, users, chats)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/data/com.termux/files/usr/lib/python3.12/site-packages/telethon/client/updates.py", line 478, in _preprocess_updates
+    await utils.maybe_async(self.session.process_entities(types.contacts.ResolvedPeer(None, users, chats)))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/data/com.termux/files/usr/lib/python3.12/site-packages/telethon/sessions/sqlite.py", line 301, in process_entities
+    c.executemany(
+sqlite3.OperationalError: attempt to write a readonly database
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/data/data/com.termux/files/usr/lib/python3.12/site-packages/telethon/client/updates.py", line 96, in run_until_disconnected
+    return self.loop.run_until_complete(self._run_until_disconnected())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/data/com.termux/files/usr/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/data/data/com.termux/files/usr/lib/python3.12/site-packages/telethon/client/updates.py", line 43, in _run_until_disconnected
+    await self.disconnect()
+  File "/data/data/com.termux/files/usr/lib/python3.12/site-packages/telethon/client/telegrambaseclient.py", line 746, in _disconnect_coro
+    await self._save_states_and_entities()
+  File "/data/data/com.termux/files/usr/lib/python3.12/site-packages/telethon/client/telegrambaseclient.py", line 701, in _save_states_and_entities
+    self.session.process_entities(
+  File "/data/data/com.termux/files/usr/lib/python3.12/site-packages/telethon/sessions/sqlite.py", line 301, in process_entities
+    c.executemany(
+sqlite3.OperationalError: attempt to write a readonly database
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/data/data/com.termux/files/home/bot.py", line 56, in <module>
+    client.run_until_disconnected()
+  File "/data/data/com.termux/files/usr/lib/python3.12/site-packages/telethon/client/updates.py", line 101, in run_until_disconnected
+    self.disconnect()
+  File "/data/data/com.termux/files/usr/lib/python3.12/site-packages/telethon/client/telegrambaseclient.py", line 656, in disconnect
+    self.loop.run_until_complete(self._disconnect_coro())
+  File "/data/data/com.termux/files/usr/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/data/data/com.termux/files/usr/lib/python3.12/site-packages/telethon/client/telegrambaseclient.py", line 746, in _disconnect_coro
+    await self._save_states_and_entities()
+  File "/data/data/com.termux/files/usr/lib/python3.12/site-packages/telethon/client/telegrambaseclient.py", line 701, in _save_states_and_entities
+    self.session.process_entities(
+  File "/data/data/com.termux/files/usr/lib/python3.12/site-packages/telethon/sessions/sqlite.py", line 301, in process_entities
+    c.executemany(
+sqlite3.OperationalError: attempt to write a readonly database
+Server closed the connection: [Errno 103] Software caused connection abort
+Server closed the connection: [Errno 103] Software caused connection abort
+Error executing high-level request after reconnect: <class 'sqlite3.OperationalError'>: database is locked
+Server closed the connection: [Errno 103] Software caused connection abort
+Error executing high-level request after reconnect: <class 'sqlite3.OperationalError'>: database is locked
+Server closed the connection: [Errno 103] Software caused connection abort
+Server closed the connection: [Errno 103] Software caused connection abort
+Server closed the connection: [Errno 103] Software caused connection abort
